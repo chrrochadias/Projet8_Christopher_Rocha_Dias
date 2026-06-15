@@ -1,0 +1,24 @@
+{
+  "family": "dbt-greenandcoop",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::527487952485:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::527487952485:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "dbt-greenandcoop",
+      "image": "527487952485.dkr.ecr.eu-north-1.amazonaws.com/dbt-greenandcoop:latest",
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/dbt-greenandcoop",
+          "awslogs-region": "eu-north-1",
+          "awslogs-stream-prefix": "dbt"
+        }
+      }
+    }
+  ]
+}

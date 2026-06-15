@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: fact_weather_observations
+    description: "Table de faits contenant tous les relevés météo des 6 stations"
+    columns:
+      - name: id_station
+        description: "Identifiant de la station météo"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_weather_stations')
+              field: id_station
+      - name: observation_time
+        description: "Horodatage du relevé"
+        tests:
+          - not_null
+      - name: temperature_celsius
+        description: "Température en degrés Celsius"
+        tests:
+          - not_null
+
+  - name: dim_weather_stations
+    description: "Dimension des stations météo"
+    columns:
+      - name: id_station
+        description: "Identifiant unique de la station"
+        tests:
+          - unique
+          - not_null

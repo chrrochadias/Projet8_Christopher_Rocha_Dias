@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    database: projet_8_crd
+    schema: raw
+    tables:
+      - name: infoclimat_raw
+      - name: wu_ichtegem_raw
+      - name: wu_lamadeleine_raw

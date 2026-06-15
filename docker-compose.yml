@@ -1,0 +1,17 @@
+
+services:
+  db:
+    container_name: postgres_projet8
+    image: postgres:17
+    restart: always
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_PASSWORD: admin
+      POSTGRES_USER: admin
+      POSTGRES_DB: projet_8_crd
+
+volumes:
+  pg_data:

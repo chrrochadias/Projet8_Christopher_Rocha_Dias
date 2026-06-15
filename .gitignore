@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+dbt-env/
+venv/
+.venv/
+
+# IDE
+.idea/
+
+# Logs
+logs/
+*.log
+
+# dbt
+target/
+dbt_packages/
+
+# Secrets / credentials
+profiles_prod.yml
+.env
